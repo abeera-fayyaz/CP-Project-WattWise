@@ -186,3 +186,29 @@ void loadData(Appliance a[], int *n) {
 
     cout << "Data loaded successfully.\n";
 }
+void showHistory() {
+    ifstream file("history.txt");
+
+    if (!file) {
+        cout << "No history available.\n";
+        return;
+    }
+
+    float energy, cost;
+    int count = 0;
+
+    cout << "\n===== CONSUMPTION HISTORY =====\n";
+
+    while (file >> energy >> cost) {
+        count++;
+
+        cout << "Record " << count;
+        cout << " | Energy: " << energy;
+        cout << " kWh | Cost: Rs " << cost << "\n";
+    }
+
+    if (count == 0)
+        cout << "No records found.\n";
+
+    file.close();
+}
