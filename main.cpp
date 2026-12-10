@@ -130,3 +130,59 @@ void analyzeEnergy(Appliance a[], int n) {
         cout << "\nReport saved to history.txt\n";
     }
 }
+void saveData(Appliance a[], int n) {
+    ofstream file("appliances.txt");
+
+    if (!file) {
+        cout << "File could not be opened.\n";
+        return;
+    }
+
+    file << n << "\n";
+
+    for (int i = 0; i < n; i++) {
+        file << a[i].name << " "
+             << a[i].watts << " "
+             << a[i].hours << " "
+             << a[i].startHour << "\n";
+    }
+
+    file.close();
+
+    cout << "Data saved successfully.\n";
+}
+
+void loadData(Appliance a[], int *n) {
+    ifstream file("appliances.txt");
+
+    if (!file) {
+        cout << "No saved file found.\n";
+        return;
+    }
+
+    int count;
+    file >> count;
+
+    if (file.fail() || count < 0 || count > MAX) {
+        cout << "Invalid file data.\n";
+        return;
+    }
+
+    for (int i = 0; i < count; i++) {
+        file >> a[i].name
+             >> a[i].watts
+             >> a[i].hours
+             >> a[i].startHour;
+
+        if (file.fail()) {
+            cout << "File data is incomplete.\n";
+            return;
+        }
+    }
+
+    *n = count;
+
+    file.close();
+
+    cout << "Data loaded successfully.\n";
+}
