@@ -212,3 +212,78 @@ void showHistory() {
 
     file.close();
 }
+int main() {
+    Appliance appliances[MAX];
+    int n = 0;
+    int choice;
+
+    do {
+        cout << "\n===== WATTWISE ENERGY PLANNER =====\n";
+        cout << "1. Add Appliance\n";
+        cout << "2. View Appliances\n";
+        cout << "3. Analyze Energy Consumption\n";
+        cout << "4. Save Appliances\n";
+        cout << "5. Load Appliances\n";
+        cout << "6. View History\n";
+        cout << "7. Set Electricity Rates\n";
+        cout << "0. Exit\n";
+
+        cout << "Enter choice: ";
+        cin >> choice;
+
+        switch (choice) {
+        case 1:
+            addAppliance(appliances, &n);
+            break;
+
+        case 2:
+            showAppliances(appliances, n);
+            break;
+
+        case 3:
+            if (n > 0)
+                analyzeEnergy(appliances, n);
+            else
+                cout << "Add appliances first.\n";
+            break;
+
+        case 4:
+            saveData(appliances, n);
+            break;
+
+        case 5:
+            loadData(appliances, &n);
+            break;
+
+        case 6:
+            showHistory();
+            break;
+
+        case 7:
+            cout << "Enter peak rate: ";
+            cin >> peakRate;
+
+            cout << "Enter normal rate: ";
+            cin >> normalRate;
+
+            cout << "Enter peak starting hour: ";
+            cin >> peakStart;
+
+            cout << "Enter peak ending hour: ";
+            cin >> peakEnd;
+
+            cout << "Rates updated.\n";
+            break;
+
+        case 0:
+            cout << "Thank you for using WattWise.\n";
+            break;
+
+        default:
+            cout << "Invalid choice.\n";
+        }
+
+    } while (choice != 0);
+
+    return 0;
+}
